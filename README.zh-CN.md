@@ -64,6 +64,13 @@ GitHub Git Data API 直接创建在 GitHub 上，`log` 直接读取 GitHub 历�
 ```bash
 git clone https://github.com/maruyue/gitlite.git
 cd gitlite
+./build.sh
+```
+
+`build.sh` 使用 `CGO_ENABLED=0`、trimpath 和 strip symbols 生成静态二进制。旧的单行
+命令仍然可用：
+
+```bash
 go build -o gitlite .
 ```
 
@@ -192,6 +199,7 @@ gitlite config path
 ## 源码结构
 
 ```
+build.sh                构建脚本
 main.go                 CLI
 internal/gitobj         Git blob SHA 和文件模式
 internal/remote         GitHub REST 客户端

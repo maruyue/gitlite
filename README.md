@@ -69,6 +69,13 @@ GitHub's anonymous API rate limit.
 ```bash
 git clone https://github.com/maruyue/gitlite.git
 cd gitlite
+./build.sh
+```
+
+`build.sh` builds a static binary with `CGO_ENABLED=0`, trimpath, and stripped
+symbols. The older one-liner still works:
+
+```bash
 go build -o gitlite .
 ```
 
@@ -204,6 +211,7 @@ mount → config file → GitHub defaults.
 ## Project layout
 
 ```
+build.sh                build script
 main.go                 CLI
 internal/gitobj         Git blob SHA and file modes
 internal/remote         GitHub REST client
